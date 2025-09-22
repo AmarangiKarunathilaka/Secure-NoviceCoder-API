@@ -1,11 +1,6 @@
 import express from "express";
-import {
-  contact,
-  courseRequest,
-  getDashboardStats
-} from "../controllers/otherControllers.js";
-
-import { authorizeAdmin, isAuthenticated } from '../middlewars/auth.js';
+import {contact, courseRequest} from "../controllers/otherControllers.js";
+import {checkJwtAuth0} from "../middlewars/auth0.js";
 
 const router = express.Router();
 
@@ -13,9 +8,6 @@ const router = express.Router();
 router.post('/contact', contact)
 
 // // Request form
-router.post('/courserequest', courseRequest)
-
-// // Get Admin Dashboard Stats
-router.get('/admin/stats',isAuthenticated, authorizeAdmin, getDashboardStats)
+router.post('/courserequest', checkJwtAuth0, courseRequest)
 
 export default router;
