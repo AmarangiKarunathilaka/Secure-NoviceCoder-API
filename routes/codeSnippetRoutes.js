@@ -1,18 +1,20 @@
 import express from "express";
 import {
-  saveCodeSnippet,
-  getAllCodeSnippets,
-  getCodeSnippetById,
-  updateCodeSnippet,
-  deleteCodeSnippet,
+    deleteCodeSnippet,
+    getAllCodeSnippets,
+    getCodeSnippetById,
+    saveCodeSnippet,
+    updateCodeSnippet,
 } from "../controllers/codeController.js";
+import {checkJwtAuth0, checkScopesAuth0} from "../middlewars/auth0.js";
 
 const router = express.Router();
 
-router.post("/codes", saveCodeSnippet);
-router.get("/codes", getAllCodeSnippets);
-router.get("/codes/:id", getCodeSnippetById);
-router.put("/codes/:id", updateCodeSnippet);
-router.delete("/codes/:id", deleteCodeSnippet);
+
+router.get("/codes", checkJwtAuth0, getAllCodeSnippets);
+router.get("/codes/:id", checkJwtAuth0, getCodeSnippetById);
+router.post("/codes", checkJwtAuth0, checkScopesAuth0("create:codes"), saveCodeSnippet);
+router.put("/codes/:id", checkJwtAuth0, checkScopesAuth0("update:codes"), updateCodeSnippet);
+router.delete("/codes/:id", checkJwtAuth0, checkScopesAuth0("delete:codes"), deleteCodeSnippet);
 
 export default router;

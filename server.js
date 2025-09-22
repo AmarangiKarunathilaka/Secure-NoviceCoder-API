@@ -6,9 +6,7 @@ import StatsModel from './models/stats.js';
 import app from './app.js';
 
 
-config({
-    path: './config/config.env'
-})
+config({path: "./config/config.env"});
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_NAME,
