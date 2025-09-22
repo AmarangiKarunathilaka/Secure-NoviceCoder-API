@@ -1,6 +1,7 @@
 import cookieParser from "cookie-parser";
 import express from "express";
 import cors from "cors";
+import codeSnippetsRoutes from "./routes/codeSnippetRoutes.js";
 import ErrorMiddleware from "./middlewars/Error.js";
 import course from "./routes/courseRoutes.js";
 import other from "./routes/otherRoutes.js";
@@ -31,6 +32,7 @@ app.get('/', (req, res) => {
 app.use("/api/v1", course);
 app.use("/api/v1", users);
 app.use("/api/v1", other);
+app.use("/api/v1", codeSnippetsRoutes);
 
 export default app;
 
