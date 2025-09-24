@@ -16,15 +16,6 @@ export const checkJwtAuth0 = expressjwt({
     algorithms: ["RS256"],
 });
 
-export const checkScopesAuth0 = (requiredScope) => {
-    return (req, res, next) => {
-        if (!req.auth || !req.auth.scope || !req.auth.scope.includes(requiredScope)) {
-            return res.status(403).json({message: "Insufficient scope"});
-        }
-        next();
-    };
-};
-
 // Extract permissions and roles from the JWT
 export const extractPermissions = (req, res, next) => {
     if (req.auth) {
