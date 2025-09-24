@@ -8,7 +8,7 @@ import {
     getCourseLectures
 } from '../controllers/courseController.js';
 import singleUpload from '../middlewars/multer.js';
-import {checkJwtAuth0, checkScopesAuth0} from "../middlewars/auth0.js";
+import {checkJwtAuth0, extractPermissions, requirePermission} from "../middlewars/auth0.js";
 
 const router = express.Router();
 
@@ -16,15 +16,15 @@ const router = express.Router();
 router.get('/courses', getAllCourses);
 
 //create new course - admin
-router.post('/createcourse', checkJwtAuth0, checkScopesAuth0("create:course"), singleUpload, createCourse);
+router.post('/createcourse', checkJwtAuth0, extractPermissions, requirePermission("create:course"), singleUpload, createCourse);
 
 //add lecture, delete course, get course details
 router.get('/course/:id', getCourseLectures);
-router.post('/course/:id', checkJwtAuth0, checkScopesAuth0("create:lecturer"), singleUpload, addLecture);
-router.delete('/course/:id', checkJwtAuth0, checkScopesAuth0("delete:course"), deleteCourse);
+router.post('/course/:id', checkJwtAuth0, extractPermissions, requirePermission("create:lecturer"), singleUpload, addLecture);
+router.delete('/course/:id', checkJwtAuth0, extractPermissions, requirePermission("delete:course"), deleteCourse);
 
 
 //delete lecture
-router.delete('/lecture', checkJwtAuth0, checkScopesAuth0("delete:lecturer"), deleteLecture);
+router.delete('/lecture', checkJwtAuth0, extractPermissions, requirePermission("delete:lecturer"), deleteLecture);
 
 export default router; 
