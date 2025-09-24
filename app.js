@@ -1,7 +1,7 @@
 import cookieParser from "cookie-parser";
 import {config} from "dotenv";
 import express from "express";
-import helmet from "helmet";
+// import helmet from "helmet";
 import cors from "cors";
 
 import codeSnippetsRoutes from "./routes/codeSnippetRoutes.js";
@@ -17,7 +17,23 @@ config({path: "./config/config.env"});
 
 const app = express();
 
-app.use(helmet());
+// Disable X-Powered-By header
+app.disable('x-powered-by');
+
+// Set security headers for ALL responses
+app.use((req, res, next) => {
+    console.log("Setting security headers...");
+    res.setHeader(
+        'Content-Security-Policy',
+        "default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none';"
+    );
+    // Prevent MIME-sniffing
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    next();
+});
+
+
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -49,6 +65,13 @@ app.use("/api/v1", other);
 app.use("/api/v1", codeSnippetsRoutes);
 app.use("/api/v1", adminRoutes);
 app.use("/api/v1", authRoutes);
+
+app.use('*', (req, res, next) => {
+    console.log("404 handler triggered for:", req.originalUrl);
+    const error = new Error(`Cannot ${req.method} ${req.originalUrl}`);
+    error.statusCode = 404;
+    next(error);
+});
 
 app.use(ErrorMiddleware);
 
